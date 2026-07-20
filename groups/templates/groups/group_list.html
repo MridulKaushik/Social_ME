@@ -1,43 +1,127 @@
 {% extends "groups/group_base.html" %}
 
 {% block pregroup %}
-<div class="col-md-4">
-	<div class="content">
-		{% if user.is_authenticated %}
-		<h2>
-			Welcome back
-			<a href="{% url 'posts:for_user' username=user.username %}">@{{user.username }}</a>
-		</h2>
+<div class="col-md-4 mb-4">
+  <div class="card shadow-sm border-0 sticky-md-top" style="top: 2rem; z-index: 100;">
+    <div class="card-body">
+      {% if user.is_authenticated %}
+      <div class="text-center mb-4 pb-3 border-bottom">
+        <div class="mb-3">
+          <span class="fa fa-user-circle-o text-secondary" style="font-size: 4rem;"></span>
+        </div>
+        <h5 class="mb-1">Welcome back,</h5>
+        <h4 class="fw-bold">
+          <a href="{% url 'posts:for_user' username=user.username %}" class="text-decoration-none">@{{ user.username }}</a>
+        </h4>
+      </div>
+      {% endif %}
 
-    {% endif %}
-			<h2>Groups</h2>
+      <h4 class="fw-bold mb-3"><span class="fa fa-users text-primary me-2"></span>Groups</h4>
+      <p class="text-muted mb-4">Welcome to the Groups Page! Find and join a community with shared interests or create your own.</p>
 
-			<p>Welcome to the Groups Page! <br>Select a Group with a shared interest!</p>
-	</div>
-	{% if user.is_authenticated %}
-	<a href="{% url 'groups:create' %}" class="btn btn-warning" role="button"><span class="fa fa-plus"></span> Create New Group!</a>
-	{% endif %}
+      {% if user.is_authenticated %}
+      <div class="d-grid">
+        <a href="{% url 'groups:create' %}" class="btn btn-primary btn-lg shadow-sm">
+          <span class="fa fa-plus-circle me-2"></span>Create New Group
+        </a>
+      </div>
+      {% else %}
+      <div class="alert alert-info py-2 px-3 mb-0" role="alert">
+        <span class="fa fa-info-circle me-1"></span> <a href="{% url 'accounts:login' %}" class="alert-link">Log in</a> to join or create groups.
+      </div>
+      {% endif %}
+    </div>
+  </div>
 </div>
 {% endblock %}
 
 {% block group_content %}
 <div class="col-md-8">
-	<div class="list-group">
-		{% for group in object_list %}
-		<a href="{% url 'groups:single' slug=group.slug %}"
-		class="list-group-item list-group-item-action flex-column align-items-start">
-			<h3 class="mb-1">{{ group.name }}</h3>
-			<p class="mb-1">{{ group.description_html|safe }}</p>
-			<div class="d-flex w-40 justify-content-between">
-				<small class="text-muted"><span class="badge badge-secondary">
-					{{ group.members.count }}</span> member{{ group.members.count|pluralize }}</small>
-				<small class="text-muted"><span class="badge badge-secondary">
-					{{ group.posts.count }}</span> post{{ group.posts.count|pluralize }}</small>
-			<span></span><span></span>
-			</div>
-		</a>
+  <h3 class="fw-bold mb-4 text-secondary">Discover Groups</h3>
+  
+  {% if object_list %}
+    <div class="row row-cols-1 row-cols-sm-2 g-3">
+      {% for group in object_list %}
+      <div class="col">
+        <div class="card h-100 border-0 shadow-sm list-group-item-action transition-all">
+          <div class="card-body d-flex flex-column justify-content-between p-4">
+            <div>
+              <div class="d-flex justify-content-between align-items-start mb-3">
+                <h4 class="card-title fw-bold mb-0 text-primary">{{ group.name }}</h4>
+                {% if user.is_authenticated and user in group.members.all %}
+                  <span class="badge bg-success"><span class="fa fa-check me-1"></span>Joined</span>
+                {% endif %}
+              </div>
+              
+              <div class="card-text text-secondary mb-4">
+                {% if group.description %}
+                  {{ group.description|truncatewords:20 }}
+                {% else %}
+                  <span class="text-muted italic">No description provided for this group.</span>
+                {% endif %}
+              </div>
+            </div>
 
-		{% endfor %}
-	</div>
+            <div class="border-top pt-3 mt-auto">
+              <div class="d-flex justify-content-between align-items-center mb-3">
+                <span class="text-muted small">
+                  <span class="fa fa-user me-1"></span><strong>{{ group.members.count }}</strong> member{{ group.members.count|pluralize }}
+                </span>
+                <span class="text-muted small">
+                  <span class="fa fa-file-text-o me-1"></span><strong>{{ group.posts.count }}</strong> post{{ group.posts.count|pluralize }}
+                </span>
+              </div>
+              <div class="d-grid">
+                <a href="{% url 'groups:single' slug=group.slug %}" class="btn btn-outline-primary btn-sm">
+                  View Group <span class="fa fa-arrow-right ms-1"></span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        {% endif %}
+        
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+    
+  {% else %}
+    <div class="card border-0 shadow-sm p-5 text-center">
+      <div class="card-body">
+        <span class="fa fa-users text-muted mb-3" style="font-size: 3rem;"></span>
+        <h4>No groups found</h4>
+        <p class="text-muted">Be the first to create a group!</p>
+        {% if user.is_authenticated %}
+        <a href="{% url 'groups:create' %}" class="btn btn-primary mt-2">Create a Group</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}

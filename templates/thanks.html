@@ -1,5 +1,21 @@
 {% extends "base.html" %}
-{% block content %}
-<h1>Thanks for visiting! Come back soon!</h1>
 
+{% block content %}
+<div class="card startCont mt-5">
+  <div class="card-body py-5">
+    <div class="mb-4">
+      <span class="fa fa-sign-out text-white" style="font-size: 4rem; opacity: 0.9;"></span>
+    </div>
+    <h1 class="fw-bold mb-3">Logged Out Successfully</h1>
+    <p class="lead mb-4" style="opacity: 0.9;">Thanks for spending time with us today. Come back soon!</p>
+    <div>
+      <a href="{% url 'home' %}" class="btn btn-light btn-lg px-4" style="font-weight: 600; color: #6366f1;">
+        <span class="fa fa-home me-2"></span>Go to Home
+      </a>
+      <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg px-4 ms-2">
+        Log In Again
+      </a>
+    </div>
+  </div>
+</div>
 {% endblock %}

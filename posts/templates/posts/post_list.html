@@ -2,41 +2,140 @@
 {% load humanize %}
 
 {% block prepost %}
-<div class="col-md-4">
-	{% if request.user.is_authenticated %}
-	<div class="card card-with-shadow">
-		<div class="content">
-			<h5 class="title">Your Groups</h5>
-			<ul class="list-unstyled">
+<div class="col-md-4 mb-4">
+  <!-- User/Create Quick Panel -->
+  {% if request.user.is_authenticated %}
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body text-center py-4">
+      <div class="mb-3">
+        <span class="fa fa-user-circle-o text-primary" style="font-size: 3.5rem;"></span>
+      </div>
+      <h5 class="fw-bold mb-1">@{{ request.user.username }}</h5>
+      <p class="text-muted small mb-3">Member of {{ get_user_groups.count }} Group{{ get_user_groups.count|pluralize }}</p>
+      <a href="{% url 'accounts:profile' username=request.user.username %}" class="btn btn-outline-primary btn-sm px-3">
+        <span class="fa fa-user me-1"></span>View Profile
+      </a>
+    </div>
+  </div>
 
-				{% for member_group in get_user_groups %}
-				<li class="group li-with-bullet">
-					<a href="{% url 'groups:single' slug=member_group.group.slug %}">{{ member_group.group.name }}</a>
-				</li>
-				{% endfor %}
+  <!-- User's Joined Groups -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold text-secondary mb-3"><span class="fa fa-check-circle text-success me-2"></span>Your Groups</h5>
+      
+      {% if get_user_groups %}
+        <div class="list-group list-group-flush">
+          {% for member_group in get_user_groups %}
+          <a href="{% url 'groups:single' slug=member_group.group.slug %}" class="list-group-item list-group-item-action border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+            <span><span class="fa fa-hashtag text-muted me-2"></span>{{ member_group.group.name }}</span>
+            <span class="badge bg-light text-dark border">{{ member_group.group.posts.count }} posts</span>
+          </a>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p class="text-muted small italic mb-0">You haven't joined any groups yet.</p>
+        <a href="{% url 'groups:all' %}" class="btn btn-link btn-sm p-0 mt-2">Explore Groups &rarr;</a>
+      {% endif %}
+    </div>
+  </div>
+  {% endif %}
 
-			</ul>
-		</div>
-	</div>
-	{% endif %}
-	<div class="card card-with-shadow">
-		<div class="content">
-			<h5 class="title">All groups</h5>
-			<ul class="list-unstyled">
-				{# {% get_other_groups as other_groups %} #}
-				{% for other_group in get_other_groups %}
-					<li class="group li-with-bullet"><a href="{% url 'groups:single' slug=other_group.slug %}">{{ other_group.name }}</a></li>
-				{% endfor %}
-			</ul>
-
-		</div>
-	</div>
+  <!-- Discover Groups Panel -->
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body">
+      <h5 class="fw-bold text-secondary mb-3"><span class="fa fa-globe text-primary me-2"></span>Explore Communities</h5>
+      
+      {% if get_other_groups %}
+        <div class="list-group list-group-flush">
+          {% for other_group in get_other_groups|slice:":5" %}
+          <a href="{% url 'groups:single' slug=other_group.slug %}" class="list-group-item list-group-item-action border-0 px-0 py-2 d-flex justify-content-between align-items-center">
+            <span><span class="fa fa-users text-muted me-2"></span>{{ other_group.name }}</span>
+            <span class="badge bg-light text-muted">{{ other_group.members.count }} member{{ other_group.members.count|pluralize }}</span>
+          </a>
+          {% endfor %}
+        </div>
+        {% if get_other_groups.count > 5 %}
+        <a href="{% url 'groups:all' %}" class="btn btn-link btn-sm p-0 mt-3 d-block text-center border-top pt-2">View All Groups</a>
+        {% endif %}
+      {% else %}
+        <p class="text-muted small italic mb-0">No other groups available.</p>
+      {% endif %}
+    </div>
+  </div>
 </div>
 {% endblock %}
+
 {% block post_content %}
 <div class="col-md-8">
-	{% for post in post_list %}
-  {% include "posts/_post.html" %}
-	{% endfor %}
+  <!-- Quick Share Thought Panel -->
+  {% if request.user.is_authenticated %}
+  <div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4 d-flex align-items-center justify-content-between">
+      <div class="d-flex align-items-center">
+        <span class="fa fa-commenting text-primary fs-3 me-3"></span>
+        <div>
+          <h5 class="fw-bold mb-1">What's on your mind?</h5>
+          <p class="text-muted small mb-0">Share a thought or create a post in one of your groups.</p>
+        </div>
+      </div>
+      <a href="{% url 'posts:create' %}" class="btn btn-primary shadow-sm">
+        <span class="fa fa-pencil me-1"></span>Write Post
+      </a>
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Main Feed Title -->
+  <h3 class="fw-bold mb-4 text-secondary">Community Feed</h3>
+
+  <!-- Feed Posts -->
+  {% if post_list %}
+    <div class="posts-feed">
+      {% for post in post_list %}
+        {% include "posts/_post.html" %}
+      {% endfor %}
+    </div>
+    
+    <!-- Feed Pagination -->
+    {% if is_paginated %}
+    <nav aria-label="Page navigation" class="mt-4">
+      <ul class="pagination justify-content-center">
+        {% if page_obj.has_previous %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <span aria-hidden="true">&laquo;</span>
+          </a>
+        </li>
+        {% endif %}
+        
+        {% for num in page_obj.paginator.page_range %}
+        <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+          <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+        </li>
+        {% endfor %}
+        
+        {% if page_obj.has_next %}
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+            <span aria-hidden="true">&raquo;</span>
+          </a>
+        </li>
+        {% endif %}
+      </ul>
+    </nav>
+    {% endif %}
+    
+  {% else %}
+    <div class="card border-0 shadow-sm p-5 text-center">
+      <div class="card-body">
+        <span class="fa fa-envelope-o text-muted mb-3" style="font-size: 3rem;"></span>
+        <h4>Your feed is quiet</h4>
+        <p class="text-muted">Join some groups and check back, or start the conversation yourself!</p>
+        {% if request.user.is_authenticated %}
+        <a href="{% url 'posts:create' %}" class="btn btn-primary mt-2">Write the First Post</a>
+        {% endif %}
+      </div>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}

@@ -1,16 +1,59 @@
 {% extends "posts/post_base.html" %}
 
 {% block prepost %}
-<div class="col-md-4">
-	<h1>@{{ post_user.username }}</h1>
-	<p>Post History</p>
+<div class="col-md-4 mb-4">
+  <div class="card shadow-sm border-0 sticky-md-top" style="top: 2rem; z-index: 100;">
+    <div class="card-body text-center py-4">
+      <div class="mb-3">
+        <span class="fa fa-user-circle-o text-secondary" style="font-size: 4rem;"></span>
+      </div>
+      <h3 class="fw-bold mb-1">@{{ post_user.username }}</h3>
+      <p class="text-muted mb-3">Post History Archive</p>
+      
+      <div class="border-top pt-3 mb-4">
+        <div class="row">
+          <div class="col border-end">
+            <h5 class="fw-bold mb-0">{{ post_list.count }}</h5>
+            <small class="text-muted">Total Posts</small>
+          </div>
+          <div class="col">
+            <h5 class="fw-bold mb-0">{{ post_user.user_groups.count }}</h5>
+            <small class="text-muted">Groups</small>
+          </div>
+        </div>
+      </div>
+
+      <div class="d-grid gap-2">
+        <a href="{% url 'accounts:profile' username=post_user.username %}" class="btn btn-primary">
+          <span class="fa fa-user me-2"></span>View Full Profile
+        </a>
+        <a href="{% url 'posts:all' %}" class="btn btn-outline-secondary btn-sm">
+          <span class="fa fa-arrow-left me-2"></span>Back to Feed
+        </a>
+      </div>
+    </div>
+  </div>
 </div>
 {% endblock %}
 
 {% block post_content %}
 <div class="col-md-8">
-	{% for post in post_list %}
-		{% include "posts/_post.html" %}
-	{% endfor %}
+  <h3 class="fw-bold mb-4 text-secondary">Posts by @{{ post_user.username }}</h3>
+  
+  {% if post_list %}
+    <div class="posts-feed">
+      {% for post in post_list %}
+        {% include "posts/_post.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="card border-0 shadow-sm p-5 text-center">
+      <div class="card-body">
+        <span class="fa fa-file-text-o text-muted mb-3" style="font-size: 3rem;"></span>
+        <h4>No posts yet</h4>
+        <p class="text-muted">@{{ post_user.username }} hasn't published any posts yet.</p>
+      </div>
+    </div>
+  {% endif %}
 </div>
 {% endblock %}

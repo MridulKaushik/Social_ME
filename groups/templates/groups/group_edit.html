@@ -2,15 +2,29 @@
 {% load bootstrap5 %}
 
 {% block group_content %}
-<div class="container">
-  <h4>Edit Group: {{ group.name }}</h4>
-  <form method="POST" id="groupEditForm">
-  	{% csrf_token %}
-  	{% bootstrap_form form %}
-    {% buttons %}
-  		<button type="submit" class="btn btn-primary btn-large">Save Changes</button>
-  		<a href="{% url 'groups:single' slug=group.slug %}" class="btn btn-secondary btn-large">Cancel</a>
-  	{% endbuttons %}
-  </form>
+<div class="col-lg-6 mx-auto mb-4">
+  <div class="card border-0 shadow-sm">
+    <div class="card-body p-4 p-md-5">
+      <div class="text-center mb-4">
+        <span class="fa fa-pencil-square-o text-primary mb-3" style="font-size: 3rem;"></span>
+        <h3 class="fw-bold">Edit Group</h3>
+        <p class="text-muted">Update the details of your group: <strong>{{ group.name }}</strong></p>
+      </div>
+
+      <form method="POST" id="groupEditForm" class="needs-validation" novalidate>
+        {% csrf_token %}
+        {% bootstrap_form form %}
+        
+        <div class="d-grid gap-2 mt-4">
+          <button type="submit" class="btn btn-primary btn-lg">
+            <span class="fa fa-check-circle me-1"></span>Save Changes
+          </button>
+          <a href="{% url 'groups:single' slug=group.slug %}" class="btn btn-outline-secondary">
+            Cancel
+          </a>
+        </div>
+      </form>
+    </div>
+  </div>
 </div>
 {% endblock %}
