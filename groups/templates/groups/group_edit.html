@@ -1,0 +1,16 @@
+{% extends "groups/group_base.html" %}
+{% load bootstrap5 %}
+
+{% block group_content %}
+<div class="container">
+  <h4>Edit Group: {{ group.name }}</h4>
+  <form method="POST" id="groupEditForm">
+  	{% csrf_token %}
+  	{% bootstrap_form form %}
+    {% buttons %}
+  		<button type="submit" class="btn btn-primary btn-large">Save Changes</button>
+  		<a href="{% url 'groups:single' slug=group.slug %}" class="btn btn-secondary btn-large">Cancel</a>
+  	{% endbuttons %}
+  </form>
+</div>
+{% endblock %}

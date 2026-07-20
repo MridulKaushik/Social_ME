@@ -3,22 +3,48 @@
 {% block pregroup %}
 <div class="container">
   <h1>{{group.name}}</h1>
-  <h2> Member Count: {{group.members.count}}</h2>
+  {% if group.description_html %}
+  <div class="group-description mb-3">
+    {{ group.description_html|safe }}
+  </div>
+  {% endif %}
+  <h4>Members: {{group.members.count}}</h4>
 
-  <div class="content">
-  	{% if user in group.members.all %}
-  		<a href="{% url 'groups:leave' slug=group.slug %}" class="btn btn-lg btn-warning"><span class="fa fa-times-circle-o"></span> Leave</a>
-  	{% else %}
-  		<a href="{% url 'groups:join' slug=group.slug %}" class="btn btn-lg btn-warning"><span class="fa fa-check-circle-o"></span> Join</a>
+  <div class="member-list mb-3">
+    {% for membership in group.memberships.all %}
+      <span class="badge bg-secondary me-1 mb-1">{{ membership.user.username }}</span>
+    {% endfor %}
+  </div>
+
+  <div class="content d-flex gap-2">
+  	{% if user.is_authenticated %}
+    	{% if user in group.members.all %}
+    	<form method="POST" action="{% url 'groups:leave' slug=group.slug %}" style="display:inline;">
+    		{% csrf_token %}
+    		<button type="submit" class="btn btn-lg btn-warning"><span class="fa fa-times-circle-o"></span> Leave</button>
+    	</form>
+    	{% else %}
+    	<form method="POST" action="{% url 'groups:join' slug=group.slug %}" style="display:inline;">
+    		{% csrf_token %}
+    		<button type="submit" class="btn btn-lg btn-success"><span class="fa fa-check-circle-o"></span> Join</button>
+    	</form>
+    	{% endif %}
+
+    	{% if group.creator == user %}
+    	<a href="{% url 'groups:edit' slug=group.slug %}" class="btn btn-lg btn-info"><span class="fa fa-pencil"></span> Edit</a>
+    	<form method="POST" action="{% url 'groups:delete' slug=group.slug %}" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this group?');">
+    		{% csrf_token %}
+    		<button type="submit" class="btn btn-lg btn-danger"><span class="fa fa-trash"></span> Delete</button>
+    	</form>
+    	{% endif %}
   	{% endif %}
-
   </div>
 </div>
 {% endblock %}
 
 {% block group_content %}
 
-<div class="col-md-8">
+<div class="col-md-8 mt-3">
 	{% if group.posts.count == 0 %}
 	<h2>No posts in this group yet!</h2>
 

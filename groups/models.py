@@ -3,8 +3,8 @@ from django.conf import settings
 from django.utils.text import slugify
 from django.urls import reverse
 
-# pip install misaka
-import misaka
+# pip install markdown
+import markdown
 
 from django.contrib.auth import get_user_model
 User = get_user_model()
@@ -23,13 +23,14 @@ class Group(models.Model):
     description = models.TextField(blank=True, default='')
     description_html = models.TextField(editable=False, default='', blank=True)
     members = models.ManyToManyField(User, through='GroupMember')
+    creator = models.ForeignKey(User, on_delete=models.CASCADE, related_name='created_groups', null=True, blank=True)
 
     def __str__(self):
         return self.name
 
     def save(self,*args,**kwargs):
         self.slug = slugify(self.name)
-        self.description_html = misaka.html(self.description)
+        self.description_html = markdown.markdown(self.description)
         super().save(*args,**kwargs)
 
     def get_absolute_url(self):

@@ -1,21 +1,60 @@
-<div class="media">
-	<h3 class="mr-5"><a href="{% url 'posts:for_user' username=post.user.username %}">@{{ post.user.username }}</a></h3>
-
-	<div class="media-body">
-		<strong>{{ post.user.username }}</strong>
-		<h5>{{ post.message_html|safe }}</h5>
-			<time class="time"><a href="{% url 'posts:single' username=post.user.username pk=post.pk %}">{{ post.created_at }}</a></time>
-			{% if post.group %}
-			<span class="group-name">in <a href="#">{{ post.group.name }}</a></span>
-			{% endif %}
+<div class="post-card mb-3 p-3 border rounded">
+	<div class="d-flex justify-content-between align-items-center mb-2">
+		<h5 class="mb-0">
+			<a href="{% url 'posts:for_user' username=post.user.username %}">@{{ post.user.username }}</a>
 		</h5>
+		{% if post.group %}
+		<span class="badge bg-secondary">
+			<a href="{% url 'groups:single' slug=post.group.slug %}" class="text-white text-decoration-none">{{ post.group.name }}</a>
+		</span>
+		{% endif %}
+	</div>
 
-		<div class="media-footer">
-			{% if user.is_authenticated and post.user == user and not hide_delete %}
-				<a href="{% url 'posts:delete' pk=post.pk %}" title="delete" class="btn btn-simple">
-					<span class="fa fa-remove text-danger" aria-hidden="true"></span>
-					<span class="text-danger icon-label">Delete</span>
+	<div class="post-body mb-2">
+		{{ post.message_html|safe }}
+	</div>
+
+	<div class="d-flex justify-content-between align-items-center">
+		<div class="d-flex align-items-center gap-3">
+			<small class="text-muted">
+				<a href="{% url 'posts:single' username=post.user.username pk=post.pk %}" class="text-muted">
+					{{ post.created_at|timesince }} ago
 				</a>
+			</small>
+
+			{% if user.is_authenticated %}
+			<form method="POST" action="{% url 'posts:like' pk=post.pk %}" style="display:inline;">
+				{% csrf_token %}
+				<input type="hidden" name="next" value="{{ request.path }}">
+				{% if post.pk in liked_posts %}
+				<button type="submit" class="btn btn-sm btn-danger" title="Unlike">
+					<span class="fa fa-heart"></span> {{ post.likes_count }}
+				</button>
+				{% else %}
+				<button type="submit" class="btn btn-sm btn-outline-danger" title="Like">
+					<span class="fa fa-heart-o"></span> {{ post.likes_count }}
+				</button>
+				{% endif %}
+			</form>
+			{% else %}
+			<span class="btn btn-sm btn-outline-secondary disabled">
+				<span class="fa fa-heart-o"></span> {{ post.likes_count }}
+			</span>
+			{% endif %}
+
+			<a href="{% url 'posts:single' username=post.user.username pk=post.pk %}" class="btn btn-sm btn-outline-secondary" title="Comments">
+				<span class="fa fa-comment-o"></span> {{ post.comments.count }}
+			</a>
+		</div>
+
+		<div class="d-flex gap-1">
+			{% if user.is_authenticated and post.user == user and not hide_delete %}
+			<a href="{% url 'posts:edit' pk=post.pk %}" title="edit" class="btn btn-sm btn-outline-primary">
+				<span class="fa fa-pencil" aria-hidden="true"></span> Edit
+			</a>
+			<a href="{% url 'posts:delete' pk=post.pk %}" title="delete" class="btn btn-sm btn-outline-danger">
+				<span class="fa fa-remove" aria-hidden="true"></span> Delete
+			</a>
 			{% endif %}
 		</div>
 	</div>

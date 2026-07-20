@@ -1,22 +1,422 @@
+/* ===================================
+   Social ME — Master Stylesheet
+   Modern, polished design system
+   =================================== */
+
+/* --- Google Font Import --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+/* --- CSS Custom Properties --- */
+:root {
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-light: rgba(99, 102, 241, 0.1);
+  --secondary: #1e293b;
+  --accent: #f43f5e;
+  --accent-light: rgba(244, 63, 94, 0.1);
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --bg-primary: #f8fafc;
+  --bg-card: #ffffff;
+  --bg-nav: #1e293b;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
+  --border-color: #e2e8f0;
+  --border-radius: 12px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1);
+  --transition: all 0.2s ease;
+}
+
+/* --- Global Reset & Base --- */
+* {
+  box-sizing: border-box;
+}
+
 body {
-    margin: 0;
-    overflow: hidden;
-    background-color: white;
-    color:black;
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-.navbar{
-  padding: 0.1rem 0;
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: var(--transition);
 }
 
-.startCont{
-  margin: 5vh 0;
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* --- Navbar --- */
+.navbar.mynav {
+  background: var(--bg-nav) !important;
+  padding: 0.75rem 0;
+  box-shadow: var(--shadow-md);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand.mynav {
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: #ffffff !important;
+  letter-spacing: -0.5px;
+}
+
+.navbar-brand.mynav:hover {
+  color: var(--primary) !important;
+  transform: scale(1.02);
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255, 255, 255, 0.8) !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.5rem 1rem !important;
+  border-radius: 8px;
+  transition: var(--transition);
+  margin: 0 2px;
+}
+
+.navbar-nav .nav-link:hover {
+  color: #ffffff !important;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navbar-toggler {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.8%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+}
+
+/* --- Content Area --- */
+.mycontent {
+  margin-top: 2rem;
+  margin-bottom: 3rem;
+  min-height: calc(100vh - 200px);
+}
+
+/* --- Cards --- */
+.card {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-sm);
+  background: var(--bg-card);
+  transition: var(--transition);
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* --- Post Cards --- */
+.post-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color) !important;
+  border-radius: var(--border-radius) !important;
+  box-shadow: var(--shadow-sm);
+  transition: var(--transition);
+}
+
+.post-card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+.post-card .post-body {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--text-primary);
+}
+
+.post-card .post-body p {
+  margin-bottom: 0.5rem;
+}
+
+.post-card .post-body p:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Comment Cards --- */
+.comment-card {
+  background: var(--bg-primary);
+  border-radius: 8px;
+  border-color: var(--primary) !important;
+  transition: var(--transition);
+}
+
+.comment-card:hover {
+  background: var(--primary-light);
+}
+
+/* --- Buttons --- */
+.btn {
+  border-radius: 8px;
+  font-weight: 500;
+  transition: var(--transition);
+  font-size: 0.9rem;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+.btn-primary:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+.btn-outline-danger:hover {
+  transform: translateY(-1px);
+}
+
+.btn-outline-primary:hover {
+  transform: translateY(-1px);
+}
+
+/* Like button animations */
+.btn .fa-heart {
+  transition: transform 0.2s ease;
+}
+
+.btn:hover .fa-heart,
+.btn:hover .fa-heart-o {
+  transform: scale(1.2);
+}
+
+/* --- Badges --- */
+.badge {
+  font-weight: 500;
+  padding: 0.35em 0.65em;
+  border-radius: 6px;
+}
+
+.badge.bg-secondary {
+  background: var(--secondary) !important;
+}
+
+/* --- Alerts / Flash Messages --- */
+.alert {
+  border-radius: var(--border-radius);
+  border: none;
+  font-weight: 500;
+  box-shadow: var(--shadow-sm);
+}
+
+.alert-success {
+  background: rgba(16, 185, 129, 0.1);
+  color: #065f46;
+}
+
+.alert-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: #92400e;
+}
+
+.alert-info {
+  background: var(--primary-light);
+  color: #3730a3;
+}
+
+.alert-danger {
+  background: rgba(239, 68, 68, 0.1);
+  color: #991b1b;
+}
+
+/* --- List Groups (Group List Page) --- */
+.list-group-item {
+  border: 1px solid var(--border-color);
+  border-radius: var(--border-radius) !important;
+  margin-bottom: 0.5rem;
+  transition: var(--transition);
+  padding: 1.25rem;
+}
+
+.list-group-item:hover {
+  background: var(--primary-light);
+  border-color: var(--primary);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.list-group-item h3 {
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.list-group-item p {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+}
+
+/* --- Forms --- */
+.form-control {
+  border: 1.5px solid var(--border-color);
+  border-radius: 8px;
+  padding: 0.65rem 1rem;
+  transition: var(--transition);
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px var(--primary-light);
+}
+
+.form-label {
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 0.35rem;
+}
+
+select.form-control,
+select.form-select {
+  border-radius: 8px;
+}
+
+/* --- Welcome/Landing Card --- */
+.startCont {
+  margin: 8vh auto;
   border: 0;
+  text-align: center;
+  max-width: 600px;
+  background: linear-gradient(135deg, var(--primary), #8b5cf6);
+  color: white;
+  border-radius: 20px;
+  box-shadow: var(--shadow-lg);
 }
 
-footer{
-  position: absolute;
-  top: 96%;
-  left: 0;
-  width: 100%;
+.startCont .card-body {
+  padding: 3rem 2rem;
+}
+
+.startCont h1 {
+  font-weight: 700;
+  font-size: 2.2rem;
+  letter-spacing: -1px;
+}
+
+/* --- Member Badges --- */
+.member-list .badge {
+  font-size: 0.85rem;
+  padding: 0.4em 0.8em;
+}
+
+/* --- Group Content Area --- */
+.group-description {
+  color: var(--text-secondary);
+  font-size: 1rem;
+  line-height: 1.7;
+  padding: 1rem;
+  background: var(--bg-primary);
+  border-radius: var(--border-radius);
+  border-left: 3px solid var(--primary);
+}
+
+/* --- Profile Page --- */
+.fa-user-circle {
+  color: var(--text-muted) !important;
+}
+
+/* --- Pagination --- */
+.pagination {
+  margin-top: 2rem;
+}
+
+.page-link {
+  border-radius: 8px;
+  margin: 0 2px;
+  border: 1px solid var(--border-color);
+  color: var(--primary);
+  font-weight: 500;
+  transition: var(--transition);
+}
+
+.page-link:hover {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: white;
+}
+
+.page-item.active .page-link {
+  background: var(--primary);
+  border-color: var(--primary);
+}
+
+/* --- Footer --- */
+footer {
+  padding: 1.5rem 0;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+}
+
+/* --- Utility Classes --- */
+.text-muted {
+  color: var(--text-muted) !important;
+}
+
+.gap-1 { gap: 0.25rem; }
+.gap-2 { gap: 0.5rem; }
+.gap-3 { gap: 1rem; }
+
+/* --- Responsive Adjustments --- */
+@media (max-width: 768px) {
+  .mycontent {
+    margin-top: 1rem;
+    padding: 0 0.5rem;
+  }
+
+  .startCont {
+    margin: 4vh 1rem;
+  }
+
+  .startCont h1 {
+    font-size: 1.6rem;
+  }
+
+  .post-card {
+    padding: 1rem !important;
+  }
+
+  .navbar-nav .nav-link {
+    padding: 0.5rem 0.75rem !important;
+  }
+}
+
+/* --- Animations --- */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.post-card,
+.card,
+.list-group-item {
+  animation: fadeIn 0.3s ease forwards;
+}
+
+.alert {
+  animation: fadeIn 0.4s ease forwards;
 }

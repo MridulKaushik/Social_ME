@@ -3,10 +3,15 @@
 <div class="card startCont">
   <div class="card-body">
     <h1>Welcome to The Social Me!</h1>
+    <p style="font-size: 1.1rem; opacity: 0.9; margin-top: 1rem;">Connect with people, join groups, and share your thoughts.</p>
+    <div class="mt-4">
+      <a href="{% url 'accounts:signup' %}" class="btn btn-light btn-lg me-2" style="font-weight: 600; color: #6366f1;">Get Started</a>
+      <a href="{% url 'accounts:login' %}" class="btn btn-outline-light btn-lg">Log In</a>
+    </div>
   </div>
 </div>
 
-<footer class="bg-white text-center text-white">
-  <div class="text-dark">Created by @Mridul Kant Kaushik</div>
+<footer class="text-center text-muted mt-5">
+  <div>Created by @Mridul Kant Kaushik</div>
 </footer>
 {% endblock %}
